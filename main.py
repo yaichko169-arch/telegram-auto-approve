@@ -8,7 +8,7 @@ from aiogram import Bot, Dispatcher
 from aiogram.exceptions import (
     TelegramAPIError,
     TelegramBadRequest,
-    TelegramForbidden,
+    TelegramForbiddenError,
     TelegramNetworkError,
     TelegramRetryAfter,
 )
@@ -74,7 +74,7 @@ async def approve_request(event: ChatJoinRequest, bot: Bot) -> None:
         except TelegramNetworkError as e:
             log.warning("Network error (attempt %s): %s", attempt, e)
             await asyncio.sleep(2 * attempt)
-        except TelegramForbidden as e:
+        except TelegramForbiddenError as e:
             log.error("Bot lacks rights in chat %s (needs admin + 'Invite users'): %s", chat_id, e)
             return
         except TelegramBadRequest as e:
